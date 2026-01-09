@@ -1,0 +1,235 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap');
+
+@layer base {
+  :root {
+    /* Command Center Dark Theme */
+    --background: 222 47% 6%;
+    --foreground: 210 40% 96%;
+
+    --card: 222 47% 8%;
+    --card-foreground: 210 40% 96%;
+
+    --popover: 222 47% 10%;
+    --popover-foreground: 210 40% 96%;
+
+    --primary: 199 89% 48%;
+    --primary-foreground: 222 47% 6%;
+
+    --secondary: 217 33% 17%;
+    --secondary-foreground: 210 40% 96%;
+
+    --muted: 217 33% 14%;
+    --muted-foreground: 215 20% 55%;
+
+    --accent: 217 33% 17%;
+    --accent-foreground: 210 40% 96%;
+
+    /* Emergency Colors */
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 210 40% 98%;
+
+    --success: 142 71% 45%;
+    --success-foreground: 222 47% 6%;
+
+    --warning: 38 92% 50%;
+    --warning-foreground: 222 47% 6%;
+
+    --info: 199 89% 48%;
+    --info-foreground: 222 47% 6%;
+
+    --emergency: 0 84% 60%;
+    --emergency-foreground: 0 0% 100%;
+
+    --safe: 142 76% 36%;
+    --safe-foreground: 0 0% 100%;
+
+    --border: 217 33% 17%;
+    --input: 217 33% 17%;
+    --ring: 199 89% 48%;
+
+    --radius: 0.5rem;
+
+    /* Zone Colors */
+    --zone-a: 199 89% 48%;
+    --zone-b: 280 65% 60%;
+    --zone-c: 38 92% 50%;
+    --zone-d: 142 71% 45%;
+
+    /* Gradients */
+    --gradient-emergency: linear-gradient(135deg, hsl(0 84% 60%) 0%, hsl(0 72% 45%) 100%);
+    --gradient-safe: linear-gradient(135deg, hsl(142 76% 36%) 0%, hsl(142 71% 29%) 100%);
+    --gradient-card: linear-gradient(180deg, hsl(222 47% 10%) 0%, hsl(222 47% 8%) 100%);
+    --gradient-header: linear-gradient(90deg, hsl(222 47% 8%) 0%, hsl(222 47% 12%) 50%, hsl(222 47% 8%) 100%);
+
+    /* Shadows */
+    --shadow-glow-emergency: 0 0 30px hsla(0, 84%, 60%, 0.4);
+    --shadow-glow-safe: 0 0 30px hsla(142, 76%, 36%, 0.3);
+    --shadow-glow-primary: 0 0 20px hsla(199, 89%, 48%, 0.3);
+    --shadow-card: 0 4px 20px hsla(0, 0%, 0%, 0.4);
+
+    --sidebar-background: 222 47% 8%;
+    --sidebar-foreground: 210 40% 96%;
+    --sidebar-primary: 199 89% 48%;
+    --sidebar-primary-foreground: 222 47% 6%;
+    --sidebar-accent: 217 33% 17%;
+    --sidebar-accent-foreground: 210 40% 96%;
+    --sidebar-border: 217 33% 17%;
+    --sidebar-ring: 199 89% 48%;
+  }
+
+  .dark {
+    --background: 222 47% 6%;
+    --foreground: 210 40% 96%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+@layer components {
+  .status-indicator {
+    @apply relative flex items-center gap-2;
+  }
+
+  .status-indicator::before {
+    content: '';
+    @apply w-3 h-3 rounded-full animate-pulse;
+  }
+
+  .status-normal::before {
+    @apply bg-success;
+    box-shadow: 0 0 10px hsl(var(--success));
+  }
+
+  .status-emergency::before {
+    @apply bg-emergency;
+    box-shadow: 0 0 15px hsl(var(--emergency));
+    animation: emergency-pulse 0.5s ease-in-out infinite;
+  }
+
+  .card-glow {
+    @apply relative overflow-hidden;
+  }
+
+  .card-glow::before {
+    content: '';
+    @apply absolute inset-0 opacity-0 transition-opacity duration-300;
+    background: radial-gradient(circle at center, hsla(199, 89%, 48%, 0.1) 0%, transparent 70%);
+  }
+
+  .card-glow:hover::before {
+    @apply opacity-100;
+  }
+
+  .emergency-border {
+    @apply border-2 border-emergency;
+    box-shadow: var(--shadow-glow-emergency);
+  }
+
+  .safe-border {
+    @apply border-2 border-safe;
+    box-shadow: var(--shadow-glow-safe);
+  }
+
+  .data-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+  }
+
+  .zone-indicator {
+    @apply px-3 py-1.5 rounded-md font-mono text-sm font-semibold;
+  }
+
+  .scrollbar-dark::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  .scrollbar-dark::-webkit-scrollbar-track {
+    @apply bg-muted rounded-full;
+  }
+
+  .scrollbar-dark::-webkit-scrollbar-thumb {
+    @apply bg-secondary rounded-full;
+  }
+
+  .scrollbar-dark::-webkit-scrollbar-thumb:hover {
+    @apply bg-primary;
+  }
+}
+
+@layer utilities {
+  .text-gradient-emergency {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-emergency);
+  }
+
+  .text-gradient-safe {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-safe);
+  }
+
+  .bg-grid-pattern {
+    background-image: 
+      linear-gradient(to right, hsla(217, 33%, 17%, 0.3) 1px, transparent 1px),
+      linear-gradient(to bottom, hsla(217, 33%, 17%, 0.3) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+}
+
+@keyframes emergency-pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.6;
+    transform: scale(1.2);
+  }
+}
+
+@keyframes slide-in-right {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes count-up {
+  from {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.animate-slide-in {
+  animation: slide-in-right 0.3s ease-out;
+}
+
+.animate-count-up {
+  animation: count-up 0.4s ease-out;
+}
